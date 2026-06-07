@@ -1,0 +1,45 @@
+<section class="page-header modern-header">
+  <div class="reveal">
+    <p class="eyebrow">Tour Packages</p>
+    <h1>Pakistan Tour Packages</h1>
+    <p>Complete guided tours with transport, hotel support, and professional planning.</p>
+  </div>
+</section>
+
+<section class="filter-bar reveal">
+  <form method="GET" action="/packages" class="filter-card">
+    <input type="text" name="city" value="<%= city %>" placeholder="Search city e.g. Skardu, Swat">
+    <button class="btn-small" type="submit">Search</button>
+  </form>
+</section>
+
+<section class="section reveal">
+  <div class="cards">
+    <% packages.forEach((pkg, index) => { %>
+      <div class="card animated-card" style="animation-delay: <%= index * 0.08 %>s;">
+        <div class="image-wrap">
+          <img src="<%= pkg.image %>" alt="<%= pkg.title %>">
+          <span class="badge"><%= pkg.duration %></span>
+        </div>
+        <div class="card-body">
+          <h3><%= pkg.title %></h3>
+          <p class="muted"><%= pkg.city %> • <%= pkg.duration %></p>
+          <p><%= pkg.description %></p>
+          <div class="price-row"><strong>PKR <%= pkg.price %></strong><span>/ person</span></div>
+          <ul class="clean-list">
+            <% pkg.includes.forEach(item => { %><li>✓ <%= item %></li><% }) %>
+          </ul>
+          <% if (currentUser && currentUser.role === 'customer') { %>
+            <form action="/customer/book/package/<%= pkg._id %>" method="POST" class="mini-form">
+              <input type="date" name="travelDate" required>
+              <input type="number" name="people" min="1" value="1" required>
+              <button class="btn-small" type="submit">Book Package</button>
+            </form>
+          <% } else { %>
+            <a class="btn-small block" href="/login">Login to Book</a>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>

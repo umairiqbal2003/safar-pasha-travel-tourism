@@ -1,0 +1,63 @@
+<section class="page-header">
+  <h1>Hotel Owner Portal</h1>
+  <p>Add and manage your hotel listings for Safar Pasha customers.</p>
+</section>
+
+<section class="section two-col">
+  <form action="/hotel-owner/hotels" method="POST" class="form-card">
+    <h2>Add Hotel</h2>
+    <input name="name" placeholder="Hotel name" required>
+    <input name="city" placeholder="City e.g. Lahore" required>
+    <input name="location" placeholder="Area/location">
+    <input name="pricePerNight" type="number" placeholder="Price per night" required>
+    <input name="roomsAvailable" type="number" placeholder="Rooms available">
+    <input name="rating" type="number" min="1" max="5" step="0.1" placeholder="Rating">
+    <input name="image" placeholder="Image path e.g. /images/hotels/hunza-view.svg">
+    <textarea name="description" placeholder="Hotel description"></textarea>
+    <input name="amenities" placeholder="Amenities comma separated e.g. WiFi, AC, Breakfast">
+    <button class="btn" type="submit">Add Hotel</button>
+  </form>
+
+  <div>
+    <h2>My Hotels</h2>
+    <% hotels.forEach(hotel => { %>
+      <div class="info-box">
+        <h3><%= hotel.name %></h3>
+        <p><%= hotel.city %> • PKR <%= hotel.pricePerNight %> / night</p>
+        <p>Rooms: <%= hotel.roomsAvailable %></p>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Hotel Bookings</h2>
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Tracking ID</th>
+          <th>Hotel</th>
+          <th>Date</th>
+          <th>People</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(b => { %>
+          <tr>
+            <td><strong class="tracking-code"><%= b.trackingId %></strong></td>
+            <td><%= b.itemName %></td>
+            <td><%= b.travelDate %></td>
+            <td><%= b.people %></td>
+            <td>PKR <%= b.totalPrice %></td>
+            <td><span class="payment-badge <%= b.paymentStatus || 'unpaid' %>"><%= b.paymentStatus || 'unpaid' %></span></td>
+            <td><%= b.status %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

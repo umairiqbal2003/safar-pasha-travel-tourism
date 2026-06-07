@@ -1,0 +1,156 @@
+<section class="hero-slider">
+  <div class="hero-slide active" style="background-image: linear-gradient(rgba(15,23,42,0.62), rgba(15,23,42,0.68)), url('/images/banner/pakistan-banner.jpg');">
+    <div class="hero-content reveal">
+      <p class="tagline">Pakistan Travel & Tourism Platform</p>
+      <h1>Safar Pasha – Travel Beyond Boundaries</h1>
+      <p>Book flights, buses, cars, hotels, and complete tour packages across Pakistan from one modern platform.</p>
+      <div class="hero-actions">
+        <a href="/packages" class="btn">Explore Packages</a>
+        <a href="/transport" class="btn outline">Reserve Travel</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide" style="background-image: linear-gradient(rgba(15,23,42,0.58), rgba(15,23,42,0.72)), url('/images/packages/hunza.jpg');">
+    <div class="hero-content reveal">
+      <p class="tagline">Northern Pakistan Tours</p>
+      <h1>Discover Hunza, Skardu, Naran & Swat</h1>
+      <p>Enjoy mountain views, lake trips, private cars, hotels, and guided family tour packages.</p>
+      <div class="hero-actions">
+        <a href="/packages?city=Hunza" class="btn">View Northern Tours</a>
+        <a href="/hotels" class="btn outline">Book Hotels</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide" style="background-image: linear-gradient(rgba(15,23,42,0.58), rgba(15,23,42,0.72)), url('/images/transport/plane.jpg');">
+    <div class="hero-content reveal">
+      <p class="tagline">Smart Reservations</p>
+      <h1>Flights, Buses, Cars & Jeeps</h1>
+      <p>Reserve travel services from Karachi, Lahore, Islamabad, Skardu, Murree, Hunza and more.</p>
+      <div class="hero-actions">
+        <a href="/transport" class="btn">Book Transport</a>
+        <a href="/contact" class="btn outline">Contact Team</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="slider-btn prev" onclick="changeHeroSlide(-1)">❮</button>
+  <button class="slider-btn next" onclick="changeHeroSlide(1)">❯</button>
+
+  <div class="slider-dots" id="heroDots">
+    <button class="active" onclick="setHeroSlide(0)"></button>
+    <button onclick="setHeroSlide(1)"></button>
+    <button onclick="setHeroSlide(2)"></button>
+  </div>
+</section>
+
+<section class="search-panel reveal">
+  <h2>Plan your trip</h2>
+  <div class="quick-grid">
+    <a href="/transport?type=flight"><span>✈️</span> Flights</a>
+    <a href="/transport?type=bus"><span>🚌</span> Bus Tickets</a>
+    <a href="/transport?type=car"><span>🚗</span> Car Rentals</a>
+    <a href="/hotels"><span>🏨</span> Hotels</a>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-title-row">
+    <div>
+      <p class="eyebrow">Top Destinations</p>
+      <h2>Explore Pakistan with Safar Pasha</h2>
+    </div>
+    <div class="carousel-controls">
+      <button onclick="scrollDestinations(-1)">❮</button>
+      <button onclick="scrollDestinations(1)">❯</button>
+    </div>
+  </div>
+
+  <div class="destination-carousel" id="destinationCarousel">
+    <div class="photo-tile"><img src="/images/destinations/hunza.jpg" alt="Hunza Pakistan"><span>Hunza</span></div>
+    <div class="photo-tile"><img src="/images/destinations/lahore.jpg" alt="Lahore Pakistan"><span>Lahore</span></div>
+    <div class="photo-tile"><img src="/images/destinations/skardu.jpg" alt="Skardu Pakistan"><span>Skardu</span></div>
+    <div class="photo-tile"><img src="/images/destinations/karachi.jpg" alt="Karachi Pakistan"><span>Karachi</span></div>
+    <div class="photo-tile"><img src="/images/destinations/naran.jpg" alt="Naran Pakistan"><span>Naran</span></div>
+    <div class="photo-tile"><img src="/images/destinations/islamabad.jpg" alt="Islamabad Pakistan"><span>Islamabad</span></div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-title-row">
+    <div>
+      <p class="eyebrow">Curated Tours</p>
+      <h2>Popular Pakistan Tour Packages</h2>
+    </div>
+    <a href="/packages" class="text-link">View all packages →</a>
+  </div>
+
+  <div class="cards">
+    <% packages.forEach((pkg, index) => { %>
+      <div class="card animated-card" style="animation-delay: <%= index * 0.12 %>s;">
+        <div class="image-wrap">
+          <img src="<%= pkg.image %>" alt="<%= pkg.title %>">
+          <span class="badge"><%= pkg.city %></span>
+        </div>
+        <div class="card-body">
+          <h3><%= pkg.title %></h3>
+          <p class="muted"><%= pkg.city %> • <%= pkg.duration %></p>
+          <p><%= pkg.description %></p>
+          <div class="price-row">
+            <strong>PKR <%= pkg.price %></strong>
+            <span>/ person</span>
+          </div>
+          <a href="/packages" class="btn-small block">View Package</a>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section light reveal">
+  <div class="section-title-row">
+    <div>
+      <p class="eyebrow">Premium Stays</p>
+      <h2>Featured Hotels</h2>
+    </div>
+    <a href="/hotels" class="text-link">View all hotels →</a>
+  </div>
+
+  <div class="cards">
+    <% hotels.forEach((hotel, index) => { %>
+      <div class="card animated-card" style="animation-delay: <%= index * 0.12 %>s;">
+        <div class="image-wrap">
+          <img src="<%= hotel.image %>" alt="<%= hotel.name %>">
+          <span class="badge">⭐ <%= hotel.rating %></span>
+        </div>
+        <div class="card-body">
+          <h3><%= hotel.name %></h3>
+          <p class="muted"><%= hotel.city %> • ⭐ <%= hotel.rating %></p>
+          <p><%= hotel.description %></p>
+          <div class="price-row">
+            <strong>PKR <%= hotel.pricePerNight %></strong>
+            <span>/ night</span>
+          </div>
+          <a href="/hotels" class="btn-small block">Book Hotel</a>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section stats-section reveal">
+  <div class="stat-card"><strong>20+</strong><span>Pakistan Cities</span></div>
+  <div class="stat-card"><strong>50+</strong><span>Hotels & Resorts</span></div>
+  <div class="stat-card"><strong>100+</strong><span>Travel Reservations</span></div>
+  <div class="stat-card"><strong>24/7</strong><span>Safar AI Support</span></div>
+</section>
+
+<section class="section cta-section reveal">
+  <div>
+    <p class="eyebrow">Ready to travel?</p>
+    <h2>Let Safar Pasha plan your next Pakistan journey.</h2>
+    <p>Choose your destination, reserve transport, book hotels, and manage everything from your customer portal.</p>
+  </div>
+  <a href="/signup" class="btn">Create Account</a>
+</section>

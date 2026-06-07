@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Safar Pasha</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="preloader" id="preloader">
+    <div class="loader-ring"></div>
+    <p>Safar Pasha</p>
+  </div>
+  <nav class="navbar">
+    <a class="brand" href="/">Safar Pasha</a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/transport">Travel</a>
+      <a href="/hotels">Hotels</a>
+      <a href="/packages">Packages</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/track">Track</a>
+
+      <% if (currentUser) { %>
+        <% if (currentUser.role === 'admin') { %>
+          <a href="/admin/dashboard">Admin</a>
+        <% } else if (currentUser.role === 'hotelOwner') { %>
+          <a href="/hotel-owner/dashboard">Hotel Owner</a>
+        <% } else { %>
+          <a href="/customer/dashboard">My Portal</a>
+        <% } %>
+        <a class="btn-small" href="/auth/logout">Logout</a>
+      <% } else { %>
+        <a class="btn-small" href="/login">Login</a>
+        <a class="btn-small secondary" href="/signup">Signup</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <main>
+    <% if (success && success.length > 0) { %>
+      <div class="alert success"><%= success[0] %></div>
+    <% } %>
+
+    <% if (error && error.length > 0) { %>
+      <div class="alert error"><%= error[0] %></div>
+    <% } %>
+
+    <%- body %>
+  </main>
+
+  <div class="chatbot" id="chatbotWidget">
+    <div class="chat-header" onclick="toggleChat()">
+      <div class="chat-title-wrap">
+        <span class="chat-avatar">AI</span>
+        <div>
+          <strong>Safar Pasha Assistant</strong>
+          <small>Online • Travel Support</small>
+        </div>
+      </div>
+      <span class="chat-chevron">⌄</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div id="chatMessages" class="chat-messages">
+        <p class="bot"><strong>Safar AI:</strong> Assalam o Alaikum! I am your Safar Pasha virtual travel assistant. Please tell me your name or ask about hotels, packages, flights, buses, cars, prices, or booking steps.</p>
+      </div>
+      <div class="quick-replies" id="quickReplies">
+        <button type="button" onclick="sendQuickReply('Show packages')">Packages</button>
+        <button type="button" onclick="sendQuickReply('Find hotels')">Hotels</button>
+        <button type="button" onclick="sendQuickReply('Flight options')">Flights</button>
+        <button type="button" onclick="sendQuickReply('How to book?')">How to book?</button>
+      </div>
+      <form id="chatForm">
+        <input type="text" id="chatInput" placeholder="Example: My name is Ali, show Hunza packages" required>
+        <button type="submit">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© <%= new Date().getFullYear() %> Safar Pasha – Travel Beyond Boundaries. Pakistan travel made simple.</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

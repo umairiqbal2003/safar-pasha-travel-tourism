@@ -1,0 +1,43 @@
+<section class="page-header modern-header">
+  <div class="reveal">
+    <p class="eyebrow">Hotels & Resorts</p>
+    <h1>Hotels in Pakistan</h1>
+    <p>Book professional hotels and resorts from trusted hotel owners.</p>
+  </div>
+</section>
+
+<section class="filter-bar reveal">
+  <form method="GET" action="/hotels" class="filter-card">
+    <input type="text" name="city" value="<%= city %>" placeholder="Search city e.g. Lahore, Hunza">
+    <button class="btn-small" type="submit">Search</button>
+  </form>
+</section>
+
+<section class="section reveal">
+  <div class="cards">
+    <% hotels.forEach((hotel, index) => { %>
+      <div class="card animated-card" style="animation-delay: <%= index * 0.08 %>s;">
+        <div class="image-wrap">
+          <img src="<%= hotel.image %>" alt="<%= hotel.name %>">
+          <span class="badge">⭐ <%= hotel.rating %></span>
+        </div>
+        <div class="card-body">
+          <h3><%= hotel.name %></h3>
+          <p class="muted"><%= hotel.city %> • <%= hotel.location %></p>
+          <p>Rooms available: <%= hotel.roomsAvailable %></p>
+          <p><%= hotel.description %></p>
+          <div class="price-row"><strong>PKR <%= hotel.pricePerNight %></strong><span>/ night</span></div>
+          <% if (currentUser && currentUser.role === 'customer') { %>
+            <form action="/customer/book/hotel/<%= hotel._id %>" method="POST" class="mini-form">
+              <input type="date" name="travelDate" required>
+              <input type="number" name="people" min="1" value="1" required>
+              <button class="btn-small" type="submit">Book Hotel</button>
+            </form>
+          <% } else { %>
+            <a class="btn-small block" href="/login">Login to Book</a>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>

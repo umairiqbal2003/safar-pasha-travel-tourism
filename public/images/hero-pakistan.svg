@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+<rect width="1400" height="800" fill="#164e63"/>
+<path d="M0 620 L250 360 L420 590 L610 300 L830 610 L1050 340 L1400 640 L1400 800 L0 800Z" fill="#0f172a"/>
+<path d="M0 690 L320 470 L520 680 L740 430 L960 690 L1160 500 L1400 710 L1400 800 L0 800Z" fill="#115e59"/>
+<circle cx="1100" cy="150" r="70" fill="#fbbf24"/>
+<text x="80" y="130" fill="#fff" font-size="54" font-family="Arial" font-weight="bold">Explore Pakistan</text>
+</svg>

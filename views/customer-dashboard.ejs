@@ -1,0 +1,90 @@
+<section class="page-header modern-header">
+  <div class="reveal">
+    <p class="eyebrow">Customer Portal</p>
+    <h1>Customer Portal</h1>
+    <p>Welcome, <%= currentUser.name %>. Manage all your reservations, payments, and tracking ID.</p>
+  </div>
+</section>
+
+<section class="section reveal">
+  <% if (tripTrackingId) { %>
+    <div class="tracking-result success-result dashboard-trip-summary">
+      <div class="tracking-result-header">
+        <div>
+          <p class="eyebrow">Your Trip Tracking ID</p>
+          <h2><strong class="tracking-code"><%= tripTrackingId %></strong></h2>
+          <p class="muted">Use this one ID to track your hotel, package, flight, bus, car, and jeep reservations together without login.</p>
+        </div>
+        <div class="dashboard-actions">
+          <% if (unpaidAmount > 0) { %>
+            <a href="/customer/payment/<%= tripTrackingId %>" class="btn-small">Pay Now</a>
+          <% } %>
+          <a href="/track" class="btn-small secondary">Track Trip</a>
+        </div>
+      </div>
+      <div class="tracking-grid">
+        <div>
+          <span>Total Reservations</span>
+          <strong><%= bookings.length %></strong>
+        </div>
+        <div>
+          <span>Total Amount</span>
+          <strong>PKR <%= totalTripAmount %></strong>
+        </div>
+        <div>
+          <span>Paid Amount</span>
+          <strong>PKR <%= paidAmount %></strong>
+        </div>
+        <div>
+          <span>Amount Due</span>
+          <strong>PKR <%= unpaidAmount %></strong>
+        </div>
+      </div>
+    </div>
+  <% } %>
+
+  <div class="section-title-row">
+    <div>
+      <p class="eyebrow">My Reservations</p>
+      <h2>Booking History</h2>
+    </div>
+    <% if (tripTrackingId && unpaidAmount > 0) { %>
+      <a href="/customer/payment/<%= tripTrackingId %>" class="btn-small">Complete Payment</a>
+    <% } %>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Trip Tracking ID</th>
+          <th>Type</th>
+          <th>Item</th>
+          <th>Date</th>
+          <th>People</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(b => { %>
+          <tr>
+            <td><strong class="tracking-code"><%= b.trackingId %></strong></td>
+            <td><%= b.bookingType %></td>
+            <td><%= b.itemName %></td>
+            <td><%= b.travelDate %></td>
+            <td><%= b.people %></td>
+            <td>PKR <%= b.totalPrice %></td>
+            <td><span class="payment-badge <%= b.paymentStatus || 'unpaid' %>"><%= b.paymentStatus || 'unpaid' %></span></td>
+            <td><span class="status <%= b.status %>"><%= b.status %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tracking-note dashboard-note">
+    <strong>Important:</strong> Save your Trip Tracking ID. Your reservations become confirmed automatically after successful card payment.
+  </div>
+</section>

@@ -1,0 +1,86 @@
+<section class="page-header">
+  <h1>Admin Portal</h1>
+  <p>Manage Safar Pasha system, packages, travel reservations, and bookings.</p>
+</section>
+
+<section class="section">
+  <div class="stats">
+    <div>Users <strong><%= stats.users %></strong></div>
+    <div>Hotels <strong><%= stats.hotels %></strong></div>
+    <div>Packages <strong><%= stats.packages %></strong></div>
+    <div>Transport <strong><%= stats.transports %></strong></div>
+    <div>Bookings <strong><%= stats.bookings %></strong></div>
+  </div>
+</section>
+
+<section class="section two-col">
+  <form action="/admin/packages" method="POST" class="form-card">
+    <h2>Add Tour Package</h2>
+    <input name="title" placeholder="Package title" required>
+    <input name="city" placeholder="City/Area e.g. Hunza" required>
+    <input name="duration" placeholder="Duration e.g. 5 Days / 4 Nights" required>
+    <input name="price" type="number" placeholder="Price per person" required>
+    <input name="image" placeholder="Image path e.g. /images/packages/hunza.svg">
+    <textarea name="description" placeholder="Description"></textarea>
+    <input name="includes" placeholder="Includes comma separated e.g. Hotel, Transport, Guide">
+    <button class="btn" type="submit">Add Package</button>
+  </form>
+
+  <form action="/admin/transport" method="POST" class="form-card">
+    <h2>Add Travel Option</h2>
+    <select name="type">
+      <option value="flight">Flight</option>
+      <option value="bus">Bus</option>
+      <option value="car">Car</option>
+    </select>
+    <input name="from" placeholder="From e.g. Karachi" required>
+    <input name="to" placeholder="To e.g. Lahore" required>
+    <input name="company" placeholder="Company e.g. PIA, Daewoo" required>
+    <input name="departureTime" placeholder="Departure time e.g. 10:30 AM">
+    <input name="price" type="number" placeholder="Price" required>
+    <input name="seatsAvailable" type="number" placeholder="Seats available">
+    <input name="image" placeholder="Image path e.g. /images/transport/pia.svg">
+    <button class="btn" type="submit">Add Transport</button>
+  </form>
+</section>
+
+<section class="section">
+  <h2>Recent Bookings</h2>
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Tracking ID</th>
+          <th>Customer</th>
+          <th>Booking</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th>Update</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(b => { %>
+          <tr>
+            <td><strong class="tracking-code"><%= b.trackingId %></strong></td>
+            <td><%= b.customer ? b.customer.name : 'Customer' %></td>
+            <td><%= b.itemName %></td>
+            <td>PKR <%= b.totalPrice %></td>
+            <td><span class="payment-badge <%= b.paymentStatus || 'unpaid' %>"><%= b.paymentStatus || 'unpaid' %></span></td>
+            <td><%= b.status %></td>
+            <td>
+              <form action="/admin/booking/<%= b._id %>/status" method="POST" class="inline-form">
+                <select name="status">
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+                <button class="btn-small" type="submit">Save</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

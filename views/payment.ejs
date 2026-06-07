@@ -1,0 +1,96 @@
+<section class="page-header modern-header payment-hero">
+  <div class="reveal">
+    <p class="eyebrow">Secure Card Payment</p>
+    <h1>Complete Your Trip Payment</h1>
+    <p>Pay by card to confirm all reservations linked to your Trip Tracking ID.</p>
+  </div>
+</section>
+
+<section class="section payment-section reveal">
+  <div class="payment-layout">
+    <div class="payment-summary-card">
+      <p class="eyebrow">Trip Payment Summary</p>
+      <h2><span class="tracking-code"><%= trackingId %></span></h2>
+
+      <div class="payment-stats">
+        <div>
+          <span>Total Trip Amount</span>
+          <strong>PKR <%= totalTripAmount %></strong>
+        </div>
+        <div>
+          <span>Already Paid</span>
+          <strong>PKR <%= paidAmount %></strong>
+        </div>
+        <div>
+          <span>Amount Due</span>
+          <strong>PKR <%= unpaidAmount %></strong>
+        </div>
+      </div>
+
+      <div class="table-card payment-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Reservation</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Payment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% bookings.forEach(b => { %>
+              <tr>
+                <td><%= b.bookingType.toUpperCase() %></td>
+                <td><%= b.itemName %></td>
+                <td><%= b.travelDate || 'Not provided' %></td>
+                <td>PKR <%= b.totalPrice %></td>
+                <td><span class="payment-badge <%= b.paymentStatus %>"><%= b.paymentStatus %></span></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <form action="/customer/payment/<%= trackingId %>" method="POST" class="payment-card-form">
+      <div class="card-preview">
+        <div>
+          <span>Safar Pasha Card Payment</span>
+          <strong>**** **** **** 4242</strong>
+        </div>
+        <span class="card-chip"></span>
+      </div>
+
+      <% if (unpaidAmount <= 0) { %>
+        <div class="tracking-note success-payment-note">
+          <strong>Payment completed:</strong> This trip is already paid and confirmed.
+        </div>
+        <a href="/customer/dashboard" class="btn block">Back to Dashboard</a>
+      <% } else { %>
+        <h2>Card Details</h2>
+        <p class="muted">Demo academic payment form. Use any valid-looking 16 digit card number.</p>
+
+        <label>Card Holder Name</label>
+        <input type="text" name="cardHolderName" placeholder="e.g. Ali Khan" required>
+
+        <label>Card Number</label>
+        <input type="text" name="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19" required>
+
+        <div class="payment-two-col">
+          <div>
+            <label>Expiry</label>
+            <input type="text" name="expiry" placeholder="MM/YY" maxlength="5" required>
+          </div>
+          <div>
+            <label>CVV</label>
+            <input type="password" name="cvv" placeholder="123" maxlength="4" required>
+          </div>
+        </div>
+
+        <button class="btn block" type="submit">Pay PKR <%= unpaidAmount %> & Confirm Booking</button>
+        <p class="payment-disclaimer">For this academic project, the card payment is simulated. In a real deployment, connect Stripe, PayFast, or another licensed payment gateway.</p>
+      <% } %>
+    </form>
+  </div>
+</section>

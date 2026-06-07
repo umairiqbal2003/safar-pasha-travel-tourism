@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350">
+<rect width="600" height="350" fill="#dcfce7"/>
+<path d="M0 260 L150 120 L260 250 L380 80 L600 270 L600 350 L0 350Z" fill="#0f766e"/>
+<circle cx="470" cy="75" r="45" fill="#fbbf24"/>
+<text x="170" y="55" font-family="Arial" font-size="32" fill="#0f172a">Tour Package</text>
+</svg>

@@ -1,0 +1,45 @@
+<section class="page-header modern-header">
+  <div class="reveal">
+    <p class="eyebrow">Reservations</p>
+    <h1>Travel Reservations</h1>
+    <p>Reserve flights, buses, private cars, and jeeps across Pakistan.</p>
+  </div>
+</section>
+
+<section class="filter-bar reveal">
+  <div class="pill-filters">
+    <a class="btn-small" href="/transport">All</a>
+    <a class="btn-small" href="/transport?type=flight">Flights</a>
+    <a class="btn-small" href="/transport?type=bus">Bus</a>
+    <a class="btn-small" href="/transport?type=car">Cars</a>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="cards">
+    <% transports.forEach((t, index) => { %>
+      <div class="card transport-card animated-card" style="animation-delay: <%= index * 0.08 %>s;">
+        <div class="image-wrap">
+          <img src="<%= t.image || '/images/transport/car.jpg' %>" alt="<%= t.company %>">
+          <span class="badge"><%= t.type.toUpperCase() %></span>
+        </div>
+        <div class="card-body">
+          <h3><%= t.company %></h3>
+          <p class="muted"><%= t.from %> → <%= t.to %></p>
+          <p>Departure: <%= t.departureTime %></p>
+          <p>Seats available: <%= t.seatsAvailable %></p>
+          <div class="price-row"><strong>PKR <%= t.price %></strong><span>/ person</span></div>
+          <% if (currentUser && currentUser.role === 'customer') { %>
+            <form action="/customer/book/transport/<%= t._id %>" method="POST" class="mini-form">
+              <input type="date" name="travelDate" required>
+              <input type="number" name="people" min="1" value="1" required>
+              <button class="btn-small" type="submit">Reserve Ticket</button>
+            </form>
+          <% } else { %>
+            <a class="btn-small block" href="/login">Login to Reserve</a>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>

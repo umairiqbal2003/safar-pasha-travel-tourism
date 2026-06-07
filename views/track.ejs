@@ -1,0 +1,97 @@
+<section class="page-header modern-header tracking-hero">
+  <div class="reveal">
+    <p class="eyebrow">Trip Tracking</p>
+    <h1>Track Your Complete Trip</h1>
+    <p>Enter one Safar Pasha Trip Tracking ID and view all reservations without login.</p>
+  </div>
+</section>
+
+<section class="section tracking-section reveal">
+  <form action="/track" method="POST" class="tracking-card">
+    <div>
+      <p class="eyebrow">Quick Search</p>
+      <h2>Enter Trip Tracking ID</h2>
+      <p class="muted">One ID shows your hotel, package, flight, bus, car, jeep bookings, payment status, and confirmation status together.</p>
+    </div>
+    <div class="tracking-input-row">
+      <input type="text" name="trackingId" value="<%= trackingId %>" placeholder="Enter trip tracking ID" required>
+      <button class="btn" type="submit">Track Now</button>
+    </div>
+  </form>
+
+  <% if (searched && (!bookings || bookings.length === 0)) { %>
+    <div class="tracking-result error-result">
+      <h2>No trip found</h2>
+      <p>No reservation was found for Trip Tracking ID <strong><%= trackingId %></strong>. Please check the ID and try again.</p>
+    </div>
+  <% } %>
+
+  <% if (bookings && bookings.length > 0) { %>
+    <% const paidAmount = bookings.filter(b => b.paymentStatus === 'paid').reduce((sum, b) => sum + b.totalPrice, 0); %>
+    <% const unpaidAmount = totalAmount - paidAmount; %>
+    <div class="tracking-result success-result">
+      <div class="tracking-result-header">
+        <div>
+          <p class="eyebrow">Trip Found</p>
+          <h2>Complete Reservation Summary</h2>
+          <p class="muted">Trip Tracking ID: <strong class="tracking-code"><%= trackingId %></strong></p>
+        </div>
+        <span class="status <%= unpaidAmount > 0 ? 'pending' : 'confirmed' %>"><%= unpaidAmount > 0 ? 'PAYMENT PENDING' : 'PAID & CONFIRMED' %></span>
+      </div>
+
+      <div class="tracking-grid">
+        <div>
+          <span>Customer</span>
+          <strong><%= customer ? customer.name : 'Customer' %></strong>
+        </div>
+        <div>
+          <span>Total Reservations</span>
+          <strong><%= bookings.length %></strong>
+        </div>
+        <div>
+          <span>Total Trip Amount</span>
+          <strong>PKR <%= totalAmount %></strong>
+        </div>
+        <div>
+          <span>Amount Due</span>
+          <strong>PKR <%= unpaidAmount %></strong>
+        </div>
+      </div>
+
+      <div class="table-card trip-table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Reservation</th>
+              <th>Travel Date</th>
+              <th>People</th>
+              <th>Total</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Payment Ref</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% bookings.forEach(b => { %>
+              <tr>
+                <td><%= b.bookingType.toUpperCase() %></td>
+                <td><%= b.itemName %></td>
+                <td><%= b.travelDate || 'Not provided' %></td>
+                <td><%= b.people %></td>
+                <td>PKR <%= b.totalPrice %></td>
+                <td><span class="payment-badge <%= b.paymentStatus || 'unpaid' %>"><%= b.paymentStatus || 'unpaid' %></span></td>
+                <td><span class="status <%= b.status %>"><%= b.status %></span></td>
+                <td><%= b.paymentReference || '-' %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tracking-note">
+        <strong>Note:</strong> Reservations are automatically confirmed after successful card payment. If payment is unpaid, the trip remains pending until the customer completes payment from the customer portal.
+      </div>
+    </div>
+  <% } %>
+</section>
